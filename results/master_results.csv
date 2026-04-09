@@ -1,0 +1,27 @@
+dataset,model,attack,epsilon,accuracy,auc,notes
+Trad et al. 2025,XGBoost,None (clean),0.0,0.8338,0.9072,Replication of original paper
+Trad et al. 2025,CNN,None (clean),0.0,0.8128,0.8895,Our baseline CNN
+Trad et al. 2025,CNN,FGSM,0.01,0.7618,,
+Trad et al. 2025,CNN,FGSM,0.02,0.6331,,
+Trad et al. 2025,CNN,FGSM,0.05,0.2753,,Cliff point
+Trad et al. 2025,CNN,FGSM,0.1,0.1872,,Saturation
+Trad et al. 2025,CNN,FGSM,0.2,0.1872,,
+Trad et al. 2025,CNN,PGD (20 iter),0.01,0.7593,,
+Trad et al. 2025,CNN,PGD (20 iter),0.05,0.2518,,
+Trad et al. 2025,CNN,PGD (20 iter),0.1,0.1872,,Same saturation as FGSM
+Trad et al. 2025,XGBoost,HopSkipJump,,0.53,,200 samples; ~50% init failed (binary QR)
+Trad et al. 2025,XGBoost,ZOO,,0.855,,No change; ART-XGBoost incompatibility
+PhiUSIIL (real),XGBoost,None (clean),0.0,0.9893,0.9984,Real URL distribution
+PhiUSIIL (real),CNN,None (clean),0.0,0.9852,0.9955,Real URL distribution
+PhiUSIIL (real),CNN,FGSM,0.01,0.9775,,
+PhiUSIIL (real),CNN,FGSM,0.02,0.9499,,
+PhiUSIIL (real),CNN,FGSM,0.05,0.4701,,Crossover with Trad CNN
+PhiUSIIL (real),CNN,FGSM,0.1,0.0583,,
+PhiUSIIL (real),CNN,FGSM,0.2,0.0148,,Below Trad saturation
+PhiUSIIL (real),CNN,FGSM,0.3,0.0148,,
+PhiUSIIL (real),CNN (adv-trained),None (clean),0.0,0.9903,,Higher clean than standard!
+PhiUSIIL (real),CNN (adv-trained),FGSM,0.05,0.9857,,+51 points vs standard
+PhiUSIIL (real),CNN (adv-trained),FGSM,0.1,0.9755,,+96 points vs standard (training ε)
+PhiUSIIL (real),CNN (adv-trained),FGSM,0.15,0.9545,,Generalizes beyond training ε
+PhiUSIIL (real),CNN (adv-trained),FGSM,0.2,0.8717,,2x training ε
+PhiUSIIL (real),CNN (adv-trained),FGSM,0.3,0.4635,,Defense capacity exceeded at 3x training ε
